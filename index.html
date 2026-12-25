@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kì I - Lớp 7 (Tin Học • Công Nghệ • GDCD)</title>
+  <meta name="description" content="Tổng hợp đề cương ôn tập cuối Học kì I lớp 7 gồm 3 môn: Tin học 7, Công nghệ 7 và Giáo dục công dân 7. Có chế độ làm bài trắc nghiệm tương tác, chấm điểm và đáp án gợi ý tự luận." />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --tin: #2563eb;
+      --tin-soft: #eff6ff;
+      --cn: #059669;
+      --cn-soft: #ecfdf5;
+      --gdcd: #7c3aed;
+      --gdcd-soft: #f5f3ff;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --tin-soft: rgba(37, 99, 235, 0.18);
+      --cn-soft: rgba(5, 150, 105, 0.18);
+      --gdcd-soft: rgba(124, 58, 237, 0.18);
+      --correct-bg: rgba(22, 163, 74, 0.22);
+      --wrong-bg: rgba(220, 38, 38, 0.22);
+      --warn-bg: rgba(217, 119, 6, 0.22);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--gdcd));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Subject cards / tabs */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .subject-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subject-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .subject-tab.active[data-subject="tin"] {
+      border-color: var(--tin);
+      background: var(--tin-soft);
+    }
+
+    .subject-tab.active[data-subject="cn"] {
+      border-color: var(--cn);
+      background: var(--cn-soft);
+    }
+
+    .subject-tab.active[data-subject="gdcd"] {
+      border-color: var(--gdcd);
+      background: var(--gdcd-soft);
+    }
+
+    .subject-tab .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-block;
+    }
+
+    .subject-tab[data-subject="tin"] .tag { color: var(--tin); }
+    .subject-tab[data-subject="cn"] .tag { color: var(--cn); }
+    .subject-tab[data-subject="gdcd"] .tag { color: var(--gdcd); }
+
+    .subject-tab .title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subject-tab .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .stats-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stats-info span strong {
+      color: var(--primary);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--cn));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question card */
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .q-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      white-space: nowrap;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .q-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.93rem;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option .opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .option.correct .opt-key {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #fff;
+    }
+
+    .option.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .option.wrong .opt-key {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #fff;
+    }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .answer-box strong.label {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .answer-box ul, .answer-box ol {
+      padding-left: 20px;
+      margin-top: 4px;
+    }
+
+    .answer-box li {
+      margin-bottom: 4px;
+    }
+
+    .essay-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .essay-table th, .essay-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .essay-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 12px 14px;
+      }
+      .container {
+        padding: 14px 12px 50px;
+      }
+      .card {
+        padding: 14px;
+      }
+    }
+
+    @media print {
+      header, .toolbar, .stats-bar, .btn, .toast, footer {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">7</div>
+        <div>
+          <h1>Tổng Hợp Ôn Tập Cuối Học Kì I - Lớp 7</h1>
+          <p>Tin học 7 • Công nghệ 7 • Giáo dục công dân 7</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="toggleAnswersBtn" title="Hiện hoặc ẩn toàn bộ đáp án">Hiện tất cả đáp án</button>
+        <button class="btn" id="resetBtn" title="Làm lại môn hiện tại">Làm lại</button>
+        <button class="btn" id="themeBtn" title="Chuyển chế độ sáng/tối">Giao diện tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Subject Switcher -->
+    <section class="subject-grid" aria-label="Chọn môn học">
+      <button class="subject-tab active" data-subject="tin">
+        <span class="tag">Môn 1</span>
+        <span class="title">Tin học 7</span>
+        <span class="meta">38 câu trắc nghiệm • 3 bài tự luận</span>
+      </button>
+      <button class="subject-tab" data-subject="cn">
+        <span class="tag">Môn 2</span>
+        <span class="title">Công nghệ 7</span>
+        <span class="meta">38 câu trắc nghiệm • 4 câu tự luận</span>
+      </button>
+      <button class="subject-tab" data-subject="gdcd">
+        <span class="tag">Môn 3</span>
+        <span class="title">Giáo dục công dân 7</span>
+        <span class="meta">8 câu tự luận & tình huống</span>
+      </button>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="mode-pills" id="partFilters">
+        <button class="pill active" data-part="all">Tất cả</button>
+        <button class="pill" data-part="mcq">Trắc nghiệm</button>
+        <button class="pill" data-part="essay">Tự luận</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Tìm nhanh câu hỏi, từ khóa..." aria-label="Tìm kiếm câu hỏi" />
+      </div>
+    </section>
+
+    <!-- Progress / Score Bar -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stats-info">
+        <span>Đã chọn: <strong id="answeredCount">0</strong>/<strong id="totalMcqCount">0</strong> câu</span>
+        <span>Đúng: <strong id="correctCount">0</strong></span>
+        <span>Điểm ước tính: <strong id="scoreText">0.0</strong>/10</span>
+      </div>
+      <button class="btn btn-primary" id="checkAllBtn">Chấm điểm ngay</button>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Content Area -->
+    <div id="contentArea"></div>
+  </main>
+
+  <footer>
+    Tổng hợp từ 3 đề cương gốc: <em>ÔN TẬP HK1 - TIN 7.pdf</em>, <em>Nội dung ôn tập CUỐI HKI CN7.docx</em>, <em>Đề cương ôn tập cuối HKI GDCD Lớp 7.pdf</em>.<br />
+    Lưu tiến độ tự động trên trình duyệt • Chạy trực tiếp trên GitHub Pages (1 file HTML duy nhất).
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {
+      tin: {
+        title: "Tin học 7 - Học kì I",
+        mcq: [
+          {
+            id: 1,
+            q: "Thiết bị nào sau đây là thiết bị vào của máy tính?",
+            opts: ["Màn hình.", "Bàn phím.", "Loa.", "Máy chiếu."],
+            ans: [1],
+            exp: "Bàn phím dùng để nhập dữ liệu vào máy tính; màn hình, loa, máy chiếu là thiết bị ra."
+          },
+          {
+            id: 2,
+            q: "Thiết bị nào vừa có chức năng vào, vừa có chức năng ra?",
+            opts: ["Máy in.", "Máy quét.", "Màn hình cảm ứng.", "Loa."],
+            ans: [2],
+            exp: "Màn hình cảm ứng vừa hiển thị thông tin (ra) vừa nhận thao tác chạm (vào)."
+          },
+          {
+            id: 3,
+            q: "Webcam thường được sử dụng để thu nhận thông tin dạng nào?",
+            opts: ["Âm thanh.", "Hình ảnh và âm thanh.", "Văn bản in trên giấy.", "Tín hiệu điều khiển máy in."],
+            ans: [1],
+            exp: "Webcam chủ yếu thu hình ảnh (video) và nhiều loại webcam tích hợp cả micro thu âm thanh."
+          },
+          {
+            id: 4,
+            q: "Phát biểu nào đúng về thiết bị ra?",
+            opts: ["Đưa dữ liệu vào máy tính.", "Hiển thị hoặc đưa thông tin từ máy tính ra ngoài.", "Chỉ dùng để lưu trữ dữ liệu.", "Thực hiện mọi phép tính của máy tính."],
+            ans: [1],
+            exp: "Thiết bị ra chuyển thông tin từ máy tính sang dạng con người có thể tiếp nhận (hình ảnh, âm thanh, bản in...)."
+          },
+          {
+            id: 5,
+            q: "Phần mềm nào sau đây là hệ điều hành?",
+            opts: ["Microsoft Excel.", "Microsoft Word.", "Google Chrome.", "Windows."],
+            ans: [3],
+            exp: "Windows là hệ điều hành; Word, Excel, Chrome là phần mềm ứng dụng."
+          },
+          {
+            id: 6,
+            q: "Phần mềm ứng dụng được dùng chủ yếu để làm gì?",
+            opts: ["Quản lí và điều khiển toàn bộ hoạt động máy tính.", "Thay thế bộ nhớ RAM.", "Khởi động phần cứng thay cho CPU.", "Hỗ trợ người dùng thực hiện công việc cụ thể."],
+            ans: [3],
+            exp: "Phần mềm ứng dụng phục vụ các nhu cầu cụ thể như soạn thảo, bảng tính, duyệt web, vẽ..."
+          },
+          {
+            id: 7,
+            q: "Vai trò chính của hệ điều hành là gì?",
+            opts: ["Soạn thảo văn bản.", "Quản lí, điều khiển hoạt động của máy tính và cung cấp môi trường cho ứng dụng.", "Chỉ kết nối Internet.", "Chỉ trình chiếu hình ảnh."],
+            ans: [1],
+            exp: "Hệ điều hành quản lí phần cứng, tệp dữ liệu và tạo môi trường chạy phần mềm ứng dụng."
+          },
+          {
+            id: 8,
+            q: "Trong các phần mềm sau, phần mềm nào là phần mềm ứng dụng?",
+            opts: ["Linux.", "Windows.", "Android.", "Microsoft PowerPoint."],
+            ans: [3],
+            exp: "Microsoft PowerPoint là phần mềm trình chiếu (ứng dụng); Linux, Windows, Android là hệ điều hành."
+          },
+          {
+            id: 9,
+            q: "Chức năng nào sau đây không phải của hệ điều hành?",
+            opts: ["Quản lý các tệp dữ liệu trên ổ đĩa cứng.", "Tạo và chỉnh sửa nội dung một tệp hình ảnh.", "Điều khiển các thiết bị ra – vào.", "Quản lí giao diện giữa người sử dụng và máy tính."],
+            ans: [1],
+            exp: "Tạo và chỉnh sửa nội dung tệp hình ảnh là chức năng của phần mềm ứng dụng đồ họa."
+          },
+          {
+            id: 10,
+            q: "Chức năng nào dưới đây là phần mềm ứng dụng?",
+            opts: [
+              "Sao chép tệp phông chữ từ thẻ nhớ vào thư mục Download của máy tính.",
+              "Sao chép tệp phông chữ từ thư mục Download sang thư mục Fonts.",
+              "Xóa một tệp phông chữ khỏi thư mục Download của máy tính.",
+              "Đổi phông chữ cho một đoạn văn bản từ Times New Roman sang Arial."
+            ],
+            ans: [3],
+            exp: "Đổi phông chữ trong đoạn văn bản được thực hiện bằng phần mềm soạn thảo văn bản (ứng dụng)."
+          },
+          {
+            id: 11,
+            q: "Phần mềm cần cài đặt đầu tiên vào máy tính để máy tính hoạt động được có thể là:",
+            opts: ["MS Word", "MS PowerPoint", "Windows 10", "Google Chrome"],
+            ans: [2],
+            exp: "Hệ điều hành (ví dụ Windows 10) là phần mềm phải có đầu tiên để máy tính hoạt động và chạy ứng dụng khác."
+          },
+          {
+            id: 12,
+            q: "Một tệp thường được nhận biết và phân loại thông qua thành phần nào ở cuối tên tệp?",
+            opts: ["Tên thư mục.", "Phần mở rộng.", "Tên ổ đĩa.", "Ngày tạo tệp."],
+            ans: [1],
+            exp: "Phần mở rộng (như .docx, .pdf, .xlsx, .jpg) cho biết loại tệp và phần mềm tương ứng để mở."
+          },
+          {
+            id: 13,
+            q: "Để lưu các tệp bài tập môn Tin học một cách khoa học, em nên làm gì?",
+            opts: [
+              "Để tất cả tệp ngoài màn hình nền.",
+              "Đặt tên tệp tùy ý, không cần phân loại.",
+              "Tạo thư mục riêng và đặt tên tệp dễ nhận biết.",
+              "Lưu nhiều bản trùng nhau ở nhiều vị trí."
+            ],
+            ans: [2],
+            exp: "Sắp xếp theo thư mục và đặt tên rõ ràng giúp tìm kiếm, quản lí tệp nhanh chóng và tránh thất lạc."
+          },
+          {
+            id: 14,
+            q: "Thao tác nào sau đây giúp đổi tên một tệp hoặc thư mục trong Windows?",
+            opts: ["Rename.", "Refresh.", "Paste.", "Undo."],
+            ans: [0],
+            exp: "Lệnh Rename (hoặc phím F2) dùng để đổi tên tệp/thư mục."
+          },
+          {
+            id: 15,
+            q: "Khi xóa nhầm một tệp và tệp vẫn còn trong Recycle Bin, em có thể sử dụng lệnh nào để khôi phục?",
+            opts: ["Delete.", "Restore.", "Rename.", "Copy."],
+            ans: [1],
+            exp: "Restore sẽ khôi phục tệp/thư mục về lại vị trí ban đầu trước khi bị xóa."
+          },
+          {
+            id: 16,
+            q: "Để đổi tên thư mục ta chọn lệnh nào?",
+            opts: ["Rename", "Cut", "Copy", "Delete"],
+            ans: [0],
+            exp: "Chọn Rename để đổi tên thư mục."
+          },
+          {
+            id: 17,
+            q: "Để bảo vệ dữ liệu em có thể sử dụng các cách nào sau đây?",
+            opts: [
+              "Sao lưu dữ liệu ở bộ nhớ ngoài (ổ cứng ngoài, USB, thẻ nhớ,...) hoặc lưu trữ trên Internet nhờ công nghệ đám mây.",
+              "Cài đặt chương trình phòng chống virus.",
+              "Đặt mật khẩu mạnh để truy cập vào máy tính hoặc tài khoản trên mạng.",
+              "Cả A, B, C."
+            ],
+            ans: [3],
+            exp: "Kết hợp sao lưu, phần mềm diệt virus và mật khẩu mạnh giúp bảo vệ dữ liệu toàn diện."
+          },
+          {
+            id: 18,
+            q: "Mạng xã hội là dịch vụ Internet cho phép người dùng chủ yếu làm gì?",
+            opts: [
+              "Chỉ tìm kiếm tệp trong máy tính.",
+              "Kết nối, giao lưu và chia sẻ thông tin với nhau.",
+              "Chỉ gửi thư điện tử cho một người.",
+              "Chỉ xem chương trình truyền hình."
+            ],
+            ans: [1],
+            exp: "Mạng xã hội giúp người dùng tạo hồ sơ, kết nối bạn bè, giao lưu và chia sẻ nội dung."
+          },
+          {
+            id: 19,
+            q: "Kênh nào phù hợp để gửi thư điện tử kèm tệp tài liệu?",
+            opts: ["Email.", "Trò chơi trực tuyến.", "Trang nghe nhạc.", "Ứng dụng xem bản đồ."],
+            ans: [0],
+            exp: "Email (thư điện tử) cho phép gửi thư và đính kèm tệp tài liệu nhanh chóng, lịch sự."
+          },
+          {
+            id: 20,
+            q: "Đặc điểm nào là chức năng thường có của mạng xã hội?",
+            opts: [
+              "Tạo hồ sơ cá nhân, kết nối và chia sẻ nội dung.",
+              "Tự động sửa chữa phần cứng.",
+              "Thay thế hệ điều hành.",
+              "Chỉ lưu trữ dữ liệu ngoại tuyến."
+            ],
+            ans: [0],
+            exp: "Các chức năng cốt lõi của mạng xã hội gồm tạo hồ sơ, kết nối, trao đổi và chia sẻ."
+          },
+          {
+            id: 21,
+            q: "Khi cần trao đổi nhanh bằng hình thức họp trực tuyến có hình ảnh và âm thanh, em nên chọn công cụ nào?",
+            opts: ["Phần mềm bảng tính.", "Ứng dụng họp trực tuyến.", "Trình quản lí tệp.", "Phần mềm diệt virus."],
+            ans: [1],
+            exp: "Ứng dụng họp trực tuyến (như Zoom, Google Meet, Microsoft Teams) hỗ trợ gọi video và âm thanh."
+          },
+          {
+            id: 22,
+            q: "Đâu không phải ưu điểm của mạng xã hội?",
+            opts: [
+              "Giúp người sử dụng kết nối với người thân, bạn bè.",
+              "Hỗ trợ người sử dụng giảng dạy và học tập.",
+              "Tăng khả năng giao tiếp trực tiếp.",
+              "Là nguồn cung cấp thông tin và cập nhật thông tin nhanh chóng, hiệu quả."
+            ],
+            ans: [2],
+            exp: "Mạng xã hội là giao tiếp trực tuyến; lạm dụng có thể làm giảm giao tiếp trực tiếp mặt đối mặt."
+          },
+          {
+            id: 23,
+            q: "Hành vi nào thể hiện ứng xử có văn hóa trên mạng?",
+            opts: [
+              "Bình luận xúc phạm người khác.",
+              "Chia sẻ tin chưa kiểm chứng.",
+              "Dùng lời lẽ lịch sự và tôn trọng ý kiến khác biệt.",
+              "Đăng ảnh riêng tư của bạn khi chưa được đồng ý."
+            ],
+            ans: [2],
+            exp: "Ứng xử văn minh trên mạng là tôn trọng người khác, dùng ngôn ngữ lịch sự và kiểm chứng thông tin."
+          },
+          {
+            id: 24,
+            q: "Khi nhận được đường liên kết lạ yêu cầu nhập mật khẩu tài khoản, em nên làm gì?",
+            opts: [
+              "Nhập ngay để kiểm tra.",
+              "Chuyển tiếp cho tất cả bạn bè.",
+              "Không truy cập, không cung cấp mật khẩu và báo người lớn khi cần.",
+              "Dùng mật khẩu của bạn để thử."
+            ],
+            ans: [2],
+            exp: "Đây là dấu hiệu lừa đảo đánh cắp tài khoản (phishing)."
+          },
+          {
+            id: 25,
+            q: "Việc đăng tải thông tin sai sự thật trên mạng có thể gây hậu quả nào?",
+            opts: [
+              "Không ảnh hưởng đến ai.",
+              "Làm người khác hiểu lầm, bị tổn hại danh dự và có thể vi phạm quy định.",
+              "Chỉ làm máy tính chạy chậm.",
+              "Tự động bị xóa ngay lập tức."
+            ],
+            ans: [1],
+            exp: "Tin giả gây ảnh hưởng xấu đến cá nhân, cộng đồng và có thể bị xử lí theo pháp luật."
+          },
+          {
+            id: 26,
+            q: "Khi bị bạn khác bắt nạt trên mạng, cách xử lí phù hợp là gì?",
+            opts: [
+              "Đáp trả bằng lời lẽ xúc phạm.",
+              "Xóa mọi bằng chứng và im lặng trong mọi trường hợp.",
+              "Chia sẻ bài viết để nhiều người cùng công kích.",
+              "Giữ lại bằng chứng, chặn/báo cáo tài khoản và nhờ người lớn hỗ trợ."
+            ],
+            ans: [3],
+            exp: "Lưu bằng chứng, chặn/báo cáo và tìm sự hỗ trợ từ cha mẹ, thầy cô là cách xử lí an toàn nhất."
+          },
+          {
+            id: 27,
+            q: "Chọn phương án KHÔNG đúng:",
+            opts: [
+              "Thông tin trên mạng là thông tin được chia sẻ cho tất cả mọi người nên em có thể sử dụng tuỳ ý.",
+              "Thông tin trên mạng có cả thông tin tốt và thông tin xấu, không nên sử dụng và chia sẻ tuỳ tiện.",
+              "Sử dụng và chia sẻ thông tin vào mục đích sai trái có thể phải chịu trách nhiệm trước pháp luật.",
+              "Đăng và chia sẻ thông tin giả, thông tin cá nhân của người khác, thông tin đe dọa bắt nạt,... là ví dụ về việc sử dụng thông tin sai trái."
+            ],
+            ans: [0],
+            exp: "Thông tin trên mạng phải được sử dụng có chọn lọc, tôn trọng bản quyền và quyền riêng tư."
+          },
+          {
+            id: 28,
+            q: "Những cách ứng xử nào sau đây là hợp lí khi truy cập một trang web có nội dung xấu? (Chọn nhiều đáp án)",
+            multi: true,
+            opts: [
+              "Tiếp tục truy cập trang web đó.",
+              "Đóng ngay trang web đó.",
+              "Đề nghị bố mẹ, thầy cô hoặc người có trách nhiệm ngăn chặn truy cập trang web đó.",
+              "Gửi trang web đó cho bạn bè xem."
+            ],
+            ans: [1, 2],
+            exp: "Cần đóng ngay trang web xấu và báo cho bố mẹ/thầy cô để được ngăn chặn kịp thời."
+          },
+          {
+            id: 29,
+            q: "Trong phần mềm bảng tính, giao của một hàng và một cột được gọi là gì?",
+            opts: ["Trang tính.", "Ô tính.", "Khối ô.", "Thanh công thức."],
+            ans: [1],
+            exp: "Mỗi giao điểm giữa một hàng và một cột tạo thành một ô tính (cell)."
+          },
+          {
+            id: 30,
+            q: "Trên trang tính, các chữ cái A, B, C,... thường dùng để chỉ gì?",
+            opts: ["Tên hàng.", "Tên tệp.", "Tên trang tính.", "Tên cột."],
+            ans: [3],
+            exp: "Cột được đặt tên bằng chữ cái (A, B, C...); hàng được đánh số (1, 2, 3...)."
+          },
+          {
+            id: 31,
+            q: "Địa chỉ ô C5 cho biết ô nằm ở vị trí nào?",
+            opts: ["Cột 5, hàng C.", "Cột C, hàng 5.", "Cột C đến hàng 5.", "Hàng C đến cột 5."],
+            ans: [1],
+            exp: "Địa chỉ ô luôn ghi tên cột trước, số hàng sau."
+          },
+          {
+            id: 32,
+            q: "Khối ô A1:B3 gồm bao nhiêu ô?",
+            opts: ["2 ô.", "3 ô.", "6 ô.", "8 ô."],
+            ans: [2],
+            exp: "Có 2 cột (A, B) × 3 hàng (1, 2, 3) = 6 ô."
+          },
+          {
+            id: 33,
+            q: "Vùng A5:B10 có bao nhiêu ô?",
+            opts: ["2", "10", "12", "16"],
+            ans: [2],
+            exp: "Có 2 cột (A, B) × 6 hàng (5, 6, 7, 8, 9, 10) = 12 ô."
+          },
+          {
+            id: 34,
+            q: "Vùng dữ liệu trên bảng tính có hình gì?",
+            opts: ["Hình tam giác.", "Hình chữ nhật.", "Hình tròn.", "Có thể là hình bất kì."],
+            ans: [1],
+            exp: "Một vùng (khối ô) trên trang tính luôn là một nhóm ô liền kề tạo thành hình chữ nhật."
+          },
+          {
+            id: 35,
+            q: "Trong bảng tính, công thức thường bắt đầu bằng kí tự nào?",
+            opts: ["+", "=", "#", "@"],
+            ans: [1],
+            exp: "Mọi công thức trong bảng tính (Excel/Calc/Sheets) đều bắt đầu bằng dấu =."
+          },
+          {
+            id: 36,
+            q: "Nếu ô C2 chứa 8, ô D2 chứa 5, công thức =C2+D2 cho kết quả nào?",
+            opts: ["13.", "3.", "85.", "40."],
+            ans: [0],
+            exp: "8 + 5 = 13."
+          },
+          {
+            id: 37,
+            q: "Trong các công thức dưới đây, công thức viết đúng trong Excel là:",
+            opts: ["=(5^2+10)*5", "=(25 – 10 ):3*7", "=22 +16:3", "=(13+2^3)/3 × 5"],
+            ans: [0],
+            exp: "Trong Excel dùng * cho phép nhân, / cho phép chia, ^ cho lũy thừa (không dùng : hay ×)."
+          },
+          {
+            id: 38,
+            q: "Giả sử tại ô G10 có công thức =H10 + 2*K10. Nếu sao chép công thức này đến ô G12 thì công thức sẽ thay đổi như thế nào?",
+            opts: ["=G12 + 2*G12", "=H10 + 2*K12", "=H12 + 2*K12", "Không thay đổi"],
+            ans: [2],
+            exp: "Địa chỉ tương đối tự động tăng số hàng thêm 2 (từ 10 lên 12): =H12 + 2*K12."
+          }
+        ],
+        essay: [
+          {
+            id: 1,
+            title: "Bài 1 (Tình huống an toàn mạng)",
+            q: 'Trong giờ học trực tuyến, một tài khoản lạ gửi vào nhóm lớp một đường link kèm tin nhắn: "Nhấn vào đây để nhận miễn phí thẻ cào điện thoại 500k nhân dịp kỉ niệm trường". Em sẽ xử lí tình huống này như thế nào để đảm bảo an toàn cho bản thân và các bạn trong lớp?',
+            answer: `
+              <ul>
+                <li><strong>Tuyệt đối không nhấn vào đường link lạ</strong>, không nhập thông tin cá nhân, số điện thoại hay mật khẩu tài khoản.</li>
+                <li><strong>Nhắc nhở ngay các bạn trong nhóm lớp</strong> không bấm vào link vì đây là chiêu trò lừa đảo (phishing / giả mạo trúng thưởng).</li>
+                <li><strong>Chụp màn hình làm bằng chứng</strong> và báo ngay cho giáo viên chủ nhiệm hoặc quản trị viên nhóm lớp để xóa tin nhắn, chặn/mời tài khoản lạ ra khỏi nhóm.</li>
+                <li><strong>Báo cáo tài khoản/đường link</strong> (Report) nếu phát hiện dấu hiệu lừa đảo hoặc phát tán mã độc.</li>
+              </ul>`
+          },
+          {
+            id: 2,
+            title: "Bài 2 (Ứng xử trên mạng xã hội)",
+            q: "Trong nhóm chat chung của lớp trên mạng xã hội, một bạn đã tự ý chụp lại và gửi lên đoạn tin nhắn riêng tư (hoặc tấm ảnh dìm hàng) của một bạn khác mà chưa xin phép, kèm theo nhiều lời lẽ trêu chọc, chế giễu khiến bạn đó rất buồn và xấu hổ. Em hãy nêu hai việc nên làm để xử lí tình huống trên và giải thích vì sao cần ứng xử như vậy.",
+            answer: `
+              <p><strong>Hai việc nên làm:</strong></p>
+              <ol>
+                <li><strong>Lên tiếng khuyên ngăn lịch sự và yêu cầu bạn đã đăng gỡ bỏ ngay</strong> tin nhắn/ảnh riêng tư đó; đồng thời không hùa theo trêu chọc, không chia sẻ hay bình luận tiếp tay.</li>
+                <li><strong>Động viên, an ủi bạn bị tổn thương</strong> và <strong>báo cho giáo viên chủ nhiệm/người lớn</strong> nếu bạn đăng không chịu gỡ bỏ hoặc hành vi chế giễu vẫn tiếp diễn.</li>
+              </ol>
+              <p><strong>Giải thích:</strong> Tự ý đăng thông tin, hình ảnh riêng tư và chế giễu người khác là hành vi xâm phạm quyền riêng tư, thiếu tôn trọng và có thể trở thành bắt nạt trên mạng, gây tổn thương tinh thần nặng nề cho bạn bè. Ứng xử văn minh giúp bảo vệ bạn, giữ gìn tình bạn và môi trường mạng lành mạnh.</p>`
+          },
+          {
+            id: 3,
+            title: "Bài 3 (Bảng tính Excel)",
+            q: "Cho bảng tính quản lí mua sắm dụng cụ học tập sau:",
+            extraHtml: `
+              <table class="essay-table">
+                <thead>
+                  <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>1</th><td>Tên mặt hàng</td><td>Số lượng</td><td>Đơn giá (đồng)</td><td>Thành tiền (đồng)</td></tr>
+                  <tr><th>2</th><td>Bút bi xanh</td><td>5</td><td>4000</td><td>?</td></tr>
+                  <tr><th>3</th><td>Vở kẻ ngang</td><td>10</td><td>8000</td><td>?</td></tr>
+                  <tr><th>4</th><td>Thước kẻ</td><td>2</td><td>5000</td><td>?</td></tr>
+                </tbody>
+              </table>
+              <p class="q-note">a) Viết công thức tính Thành tiền tại ô D2.<br/>b) Khi sao chép công thức từ ô D2 xuống ô D3 và D4, công thức tự động thay đổi thành gì?<br/>c) Viết công thức tại ô D5 để tính tổng số tiền phải trả cho cả 3 mặt hàng.</p>`,
+            answer: `
+              <ul>
+                <li><strong>a)</strong> Tại ô <code>D2</code> nhập công thức: <code>=B2*C2</code> <em>(kết quả: 20000)</em>.</li>
+                <li><strong>b)</strong> Khi sao chép xuống:
+                  <ul>
+                    <li>Tại ô <code>D3</code>: <code>=B3*C3</code> <em>(kết quả: 80000)</em>.</li>
+                    <li>Tại ô <code>D4</code>: <code>=B4*C4</code> <em>(kết quả: 10000)</em>.</li>
+                  </ul>
+                </li>
+                <li><strong>c)</strong> Tại ô <code>D5</code> nhập công thức: <code>=SUM(D2:D4)</code> hoặc <code>=D2+D3+D4</code> <em>(kết quả: 110000 đồng)</em>.</li>
+              </ul>`
+          }
+        ]
+      },
+
+      cn: {
+        title: "Công nghệ 7 - Học kì I",
+        mcq: [
+          { id: 1, q: "Để cây rau phát triển nhanh sau một thời gian gieo trồng em sẽ bón loại phân nào sau đây?", opts: ["Phân lân.", "Phân hữu cơ.", "Phân đạm.", "Phân chuồng."], ans: [2], exp: "Phân đạm giúp thúc đẩy cây sinh trưởng, ra nhiều lá và phát triển nhanh." },
+          { id: 2, q: "Trồng trọt có vai trò nào sau đây?", opts: ["Cung cấp trứng, sữa cho con người.", "Cung cấp nguyên liệu cho sản xuất muối ăn.", "Cung cấp lương thực cho con người.", "Cung cấp thịt cho xuất khẩu."], ans: [2], exp: "Trồng trọt cung cấp lương thực, thực phẩm, thức ăn chăn nuôi, nguyên liệu công nghiệp và xuất khẩu." },
+          { id: 3, q: "Dấu hiệu dễ nhận biết nhất khi cây bị thiếu nước là gì?", opts: ["Lá cây bị vàng úa.", "Lá cây bị rụng.", "Lá cây bị héo.", "Lá cây bị đốm."], ans: [2], exp: "Khi thiếu nước, tế bào lá mất sức trương nên lá bị héo rũ." },
+          { id: 4, q: "Vai trò nào sau đây không phải của trồng trọt?", opts: ["Cung cấp rau xanh cho con người.", "Cung cấp gạo cho xuất khẩu.", "Cung cấp thức ăn cho chăn nuôi.", "Cung cấp nguyên liệu cho chế biến sữa."], ans: [3], exp: "Nguyên liệu chế biến sữa đến từ chăn nuôi." },
+          { id: 5, q: "Thành phần rắn của đất trồng có vai trò nào sau đây?", opts: ["Cung cấp chất dinh dưỡng cần thiết cho cây trồng.", "Cung cấp nước cho cây trồng.", "Cung cấp khí oxygen cho cây trồng.", "Cung cấp khí carbon dioxide cho cây trồng."], ans: [0], exp: "Phần rắn gồm chất vô cơ và chất hữu cơ, cung cấp chất dinh dưỡng và giữ cây đứng vững." },
+          { id: 6, q: "Nhóm cây trồng nào sau đây đều là cây rau?", opts: ["Cà phê, lúa, ngô.", "Su hào, cải bắp, cà chua.", "Khoai lang, khoai tây, mía.", "Bông, cao su, cà phê."], ans: [1], exp: "Su hào, cải bắp, cà chua đều thuộc nhóm cây rau." },
+          { id: 7, q: "Có mấy phương pháp thu hoạch sản phẩm trồng trọt phổ biến?", opts: ["1.", "2.", "3.", "4."], ans: [3], exp: "4 phương pháp phổ biến: Hái, nhổ, đào, cắt." },
+          { id: 8, q: "Khi trồng cây con, để giúp cây đứng vững cần phải:", opts: ["Bón phân cho cây ngay sau khi trồng.", "Vun gốc ngay sau khi trồng.", "Đào hố thật sâu.", "Trồng cây với mật độ thật dày."], ans: [1], exp: "Vun gốc và ấn nhẹ đất quanh gốc giúp rễ bám chắc, cây đứng vững." },
+          { id: 9, q: "Hình thức nhân giống vô tính là hình thức tạo ra cây giống trực tiếp từ bộ phận nào của cây mẹ?", opts: ["Thân và lá.", "Lá và rễ.", "Thân và hạt.", "Thân, lá, rễ."], ans: [3], exp: "Nhân giống vô tính tạo cây mới từ cơ quan sinh dưỡng của cây mẹ: thân, lá, rễ." },
+          { id: 10, q: "Loại cây trồng nào sau đây thuộc nhóm hoa, cây cảnh?", opts: ["Cây lạc.", "Mùng tơi.", "Cây xương rồng.", "Cây điều."], ans: [2], exp: "Cây xương rồng là cây cảnh." },
+          { id: 11, q: "Một trong những ưu điểm của phương thức trồng trọt trong nhà có mái che là:", opts: ["Tiến hành đơn giản.", "Chi phí đầu tư thấp.", "Cây trồng không cần chăm sóc.", "Có thể trồng được rau trái vụ."], ans: [3], exp: "Nhà có mái che giúp chủ động điều khiển ánh sáng, nhiệt độ, độ ẩm nên trồng được cây trái vụ." },
+          { id: 12, q: "Bảo vệ di tích lịch sử, danh lam thắng cảnh là vai trò của loại rừng nào?", opts: ["Rừng phòng hộ.", "Rừng sản xuất.", "Rừng đặc dụng.", "Rừng đầu nguồn."], ans: [2], exp: "Rừng đặc dụng dùng để bảo tồn thiên nhiên, nghiên cứu khoa học và bảo vệ di tích lịch sử, danh thắng." },
+          { id: 13, q: "Một trong những nhiệm vụ của kĩ sư chọn giống cây trồng là:", opts: ["Nghiên cứu tạo ra các loại phân bón mới.", "Nghiên cứu tạo ra các loại thuốc trừ sâu mới.", "Nghiên cứu tạo ra các loại giống cây trồng mới.", "Nghiên cứu tạo ra các loại giống vật nuôi mới."], ans: [2], exp: "Kĩ sư chọn giống cây trồng tạo ra các giống cây năng suất cao, chống chịu tốt." },
+          { id: 14, q: "Một trong những nguyên tắc phòng trừ sâu bệnh là:", opts: ["Phòng là chính.", "Ưu tiên sử dụng thuốc bảo vệ thực vật hóa học.", "Phun thuốc với nồng độ cao hơn hướng dẫn sử dụng.", "Phun thuốc với nồng độ thấp hơn hướng dẫn sử dụng."], ans: [0], exp: "Nguyên tắc quan trọng trong phòng trừ sâu bệnh hại là 'phòng là chính'." },
+          { id: 15, q: "Bạn Huy rất yêu thích công việc chăm sóc cây trồng. Huy mơ ước sau này sẽ nghiên cứu tạo ra các hệ thống trồng cây giúp cho cây trồng sinh trưởng, phát triển tốt. Theo em, bạn Huy phù hợp với ngành nghề nào sau đây?", opts: ["Kĩ sư trồng trọt.", "Kĩ sư chọn giống cây trồng.", "Kĩ sư bảo vệ thực vật.", "Kĩ sư chăn nuôi."], ans: [0], exp: "Kĩ sư trồng trọt phụ trách kĩ thuật gieo trồng, chăm sóc và hệ thống canh tác." },
+          { id: 16, q: "So với phương thức trồng trọt trong nhà có mái che, phương thức trồng trọt ngoài tự nhiên có ưu điểm nào sau đây?", opts: ["Việc chăm sóc cây trồng diễn ra thuận lợi hơn.", "Cây trồng sinh trưởng, phát triển tốt và cho năng suất cao hơn.", "Giúp bảo vệ cây trồng tốt hơn.", "Đơn giản, dễ thực hiện, có thể thực hiện trên diện tích lớn."], ans: [3], exp: "Trồng ngoài tự nhiên chi phí thấp, đơn giản và áp dụng dễ dàng trên diện tích rộng." },
+          { id: 17, q: "Một trong những mục đích của việc cày đất là:", opts: ["San phẳng mặt ruộng.", "Thuận lợi cho việc chăm sóc.", "Làm tăng độ dày lớp đất trồng.", "Bổ sung chất dinh dưỡng cho cây trồng."], ans: [2], exp: "Cày đất giúp xáo trộn đất, làm tăng độ dày lớp đất trồng, đất tơi xốp và chôn vùi cỏ dại." },
+          { id: 18, q: "Có mấy phương pháp nhân giống vô tính?", opts: ["1", "2", "3", "4"], ans: [3], exp: "4 phương pháp thường gặp: Giâm cành, chiết cành, ghép và nuôi cấy mô." },
+          { id: 19, q: "Trong các quy trình dưới đây, đâu là thứ tự đúng khi làm đất trồng cây?", opts: ["Cày đất - Bừa hoặc đập nhỏ đất - Lên luống.", "Cày đất - Lên luống - Bừa hoặc đập nhỏ đất.", "Bừa hoặc đập nhỏ đất - Cày đất - Lên luống.", "Lên luống - Cày đất - Bừa hoặc đập nhỏ đất."], ans: [0], exp: "Thứ tự chuẩn: Cày đất → Bừa/đập nhỏ đất → Lên luống." },
+          { id: 20, q: "Hình minh họa trong đề (nhiều mầm cây xanh mọc lên từ đất) biểu thị hình thức gieo trồng nào?", opts: ["Gieo bằng hạt.", "Trồng bằng cây con.", "Trồng bằng củ.", "Trồng bằng đoạn thân."], ans: [1], exp: "Trong đề cương gốc trang 3, hình ảnh là các cây con được trồng thẳng hàng (trồng bằng cây con). Các em có thể đối chiếu thêm hình in trong phiếu của cô." },
+          { id: 21, q: "Công việc nào dưới đây được thực hiện trước khi bón phân lót?", opts: ["Cày đất.", "Gieo hạt.", "Tưới nước.", "Trồng cây."], ans: [0], exp: "Cày đất làm tơi xốp trước khi rải và vùi phân lót." },
+          { id: 22, q: "Một trong những công việc chăm sóc cây trồng là:", opts: ["Gieo hạt, trồng cây con.", "Bừa đất, san phẳng mặt ruộng.", "Vun xới, làm cỏ dại.", "Lên luống."], ans: [2], exp: "Chăm sóc gồm tỉa dặm, làm cỏ, vun xới, tưới tiêu nước và bón phân thúc." },
+          { id: 23, q: "Lên luống có tác dụng nào sau đây?", opts: ["Làm cho đất tơi xốp.", "Thuận lợi cho việc chăm sóc.", "Chôn vùi cỏ dại.", "San phẳng mặt ruộng."], ans: [1], exp: "Lên luống giúp dễ chăm sóc, chống ngập úng và tạo tầng đất dày." },
+          { id: 24, q: "Một trong những công việc thường làm ngay sau khi trồng cây con là:", opts: ["Bón phân cho cây.", "Làm cỏ dại.", "Tưới nước đầy đủ.", "Đào hố trồng cây."], ans: [2], exp: "Sau khi trồng cần tưới nước ngay để đất áp sát rễ và cung cấp ẩm cho cây." },
+          { id: 25, q: "Phương pháp nào sau đây KHÔNG phải là phương pháp thu hoạch sản phẩm trồng trọt?", opts: ["Hái.", "Nhổ.", "Cắt.", "Bổ."], ans: [3], exp: "Các phương pháp thu hoạch gồm: hái, nhổ, đào, cắt." },
+          { id: 26, q: "Trong nhân giống bằng phương pháp giâm cành, chọn cành giâm nào sau đây?", opts: ["Cành càng non càng tốt.", "Cành bánh tẻ.", "Cành càng già càng tốt.", "Cành càng to càng tốt."], ans: [1], exp: "Cành bánh tẻ (không quá non, không quá già) dễ ra rễ và có tỉ lệ sống cao nhất." },
+          { id: 27, q: "Một trong những ưu điểm của biện pháp thủ công trong phòng trừ sâu hại cây trồng là:", opts: ["Tiết kiệm công lao động.", "Hiệu quả nhanh kể cả khi sâu đã phát triển mạnh.", "Đơn giản, dễ thực hiện.", "Có tác dụng lâu dài."], ans: [2], exp: "Bắt sâu, ngắt lá bệnh, bẫy đèn... đơn giản, dễ thực hiện, không gây ô nhiễm." },
+          { id: 28, q: "Việc sử dụng thùng xốp đã qua sử dụng để trồng rau an toàn có ý nghĩa:", opts: ["Giúp cây nhanh lớn.", "Hạn chế nguồn sâu bệnh.", "Thuận lợi cho việc chăm sóc.", "Bảo vệ môi trường."], ans: [3], exp: "Tái sử dụng thùng xốp giúp giảm rác thải nhựa, góp phần bảo vệ môi trường." },
+          { id: 29, q: "Để thu hoạch lạc chúng ta cần dùng phương pháp thu hoạch nào?", opts: ["Hái.", "Nhổ.", "Đào.", "Cắt."], ans: [1], exp: "Lạc có củ nằm nông trong đất, khi thu hoạch thường dùng phương pháp nhổ." },
+          { id: 30, q: "Nội dung nào sau đây là yêu cầu của thu hoạch nông sản?", opts: ["Thu hoạch đúng thời điểm.", "Thu hoạch càng muộn càng tốt.", "Thu hoạch càng sớm càng tốt.", "Thu hoạch khi có nhu cầu sử dụng."], ans: [0], exp: "Thu hoạch đúng thời điểm giúp đảm bảo chất lượng, năng suất và hạn chế hao hụt." },
+          { id: 31, q: "Chăm sóc cây trồng gồm mấy công việc?", opts: ["1", "3", "5", "7"], ans: [2], exp: "Theo SGK Công nghệ 7, chăm sóc gồm 5 công việc: tỉa, dặm cây; làm cỏ; vun xới; tưới nước và tiêu nước; bón phân thúc." },
+          { id: 32, q: "Nội dung nào sau đây KHÔNG phải là một trong những vai trò của rừng?", opts: ["Điều hòa không khí.", "Cung cấp lương thực cho xuất khẩu.", "Là nơi sống của động, thực vật.", "Cung cấp gỗ cho con người."], ans: [1], exp: "Cung cấp lương thực cho xuất khẩu là vai trò của trồng trọt." },
+          { id: 33, q: "Khi trồng cây con, để giúp cây đứng vững cần phải:", opts: ["Bón phân cho cây ngay sau khi trồng.", "Vun gốc ngay sau khi trồng.", "Đào hố thật sâu.", "Trồng cây với mật độ thật dày."], ans: [1], exp: "Vun gốc và nén nhẹ đất giúp giữ cây đứng vững." },
+          { id: 34, q: "Trong quy trình nhân giống cây trồng bằng phương pháp giâm cành, thứ tự đúng của các bước là:", opts: [
+            "Chọn cành giâm → Cắt cành giâm → Xử lí cành giâm → Cắm cành giâm → Chăm sóc cành giâm.",
+            "Cắt cành giâm → Chọn cành giâm → Xử lí cành giâm → Cắm cành giâm → Chăm sóc cành giâm.",
+            "Chọn cành giâm → Xử lí cành giâm → Cắt cành giâm → Cắm cành giâm → Chăm sóc cành giâm.",
+            "Cắt cành giâm → Chọn cành giâm → Cắm cành giâm → Xử lí cành giâm → Chăm sóc cành giâm."
+          ], ans: [0], exp: "Chọn cành → Cắt cành → Xử lí (kích rễ) → Cắm cành → Chăm sóc." },
+          { id: 35, q: "Biện pháp phòng trừ sâu, bệnh hại nào làm ảnh hưởng đến môi trường, cây trồng, sức khỏe con người?", opts: ["Biện pháp sinh học.", "Biện pháp canh tác.", "Biện pháp thủ công.", "Biện pháp hóa học."], ans: [3], exp: "Lạm dụng thuốc hóa học gây ô nhiễm môi trường, tồn dư chất độc hại trên nông sản và ảnh hưởng sức khỏe." },
+          { id: 36, q: "Để cây rau phát triển nhanh sau một thời gian gieo trồng em sẽ bón loại phân nào sau đây?", opts: ["Phân lân.", "Phân hữu cơ.", "Phân đạm.", "Phân chuồng."], ans: [2], exp: "Phân đạm (N) giúp rau phát triển thân, lá nhanh (câu lặp lại trong đề cương gốc)." },
+          { id: 37, q: "Cây mía thường được sử dụng phương pháp nhân giống vô tính nào sau đây?", opts: ["Giâm cành.", "Ghép.", "Chiết.", "Nuôi cấy mô."], ans: [0], exp: "Cây mía được nhân giống chủ yếu bằng giâm hom/cành." },
+          { id: 38, q: "Thành phần không phải sinh vật trong hệ sinh thái rừng là:", opts: ["Đất.", "Nấm.", "Động vật.", "Vi khuẩn."], ans: [0], exp: "Đất, nước, ánh sáng, không khí là thành phần vô sinh (không phải sinh vật)." }
+        ],
+        essay: [
+          {
+            id: 1,
+            title: "Câu 1 (Quy trình bón phân thúc)",
+            q: "Em hãy đề xuất quy trình bón phân thúc cho một loại cây trồng em yêu thích, nêu rõ ý nghĩa (mục đích) của từng bước trong quy trình.",
+            answer: `
+              <p><strong>Ví dụ: Bón phân thúc cho cây rau cải ngọt</strong></p>
+              <ol>
+                <li><strong>Bước 1 - Xác định thời điểm và loại phân bón:</strong> Bón khi cây bén rễ/phát triển thân lá (sau gieo 10–15 ngày). Dùng phân đạm hoặc phân hữu cơ pha loãng. <em>Ý nghĩa:</em> Đúng nhu cầu sinh trưởng, tránh lãng phí phân bón.</li>
+                <li><strong>Bước 2 - Làm cỏ, xới nhẹ đất (nếu cần):</strong> Dọn cỏ quanh gốc. <em>Ý nghĩa:</em> Giảm cạnh tranh dinh dưỡng, giúp đất thoáng và dễ thấm phân.</li>
+                <li><strong>Bước 3 - Bón/tưới phân đúng liều lượng:</strong> Pha loãng phân tưới đều quanh gốc (hoặc rải cách gốc, tránh dính trực tiếp lên lá non dễ gây cháy lá). <em>Ý nghĩa:</em> Giúp cây hấp thụ dinh dưỡng hiệu quả, không bị xót rễ.</li>
+                <li><strong>Bước 4 - Tưới nước lại và lấp đất nhẹ (nếu rải phân):</strong> <em>Ý nghĩa:</em> Giúp phân tan đều, thấm vào đất, hạn chế bay hơi và rửa trôi.</li>
+              </ol>`
+          },
+          {
+            id: 2,
+            title: "Câu 2 (Tình huống Dự án trồng rau an toàn)",
+            q: 'Trong đợt trồng cây của “Dự án trồng rau an toàn”, nhóm 2 lớp 7A đã gieo hạt cải ngọt rất dày làm cho cây mọc lên thân cây rất còi. Em sẽ chọn biện pháp chăm sóc cây trồng nào để cải thiện điều đó, đồng thời cần phải bón thêm loại phân bón nào để cây trồng phát triển tốt hơn? Giải thích tại sao?',
+            answer: `
+              <ul>
+                <li><strong>Biện pháp chăm sóc:</strong> Tiến hành <strong>tỉa bớt cây</strong> để đảm bảo khoảng cách/mật độ hợp lí (có thể kết hợp làm cỏ và vun xới nhẹ).</li>
+                <li><strong>Loại phân bón cần bổ sung:</strong> Bón thúc thêm <strong>phân đạm</strong> (hoặc phân hữu cơ giàu đạm pha loãng).</li>
+                <li><strong>Giải thích:</strong>
+                  <ul>
+                    <li>Gieo quá dày làm các cây tranh giành ánh sáng, nước và chất dinh dưỡng → thân vươn cao, yếu và còi cọc. Tỉa bớt giúp cây còn lại nhận đủ ánh sáng, thông thoáng, giảm sâu bệnh và phát triển cân đối.</li>
+                    <li>Phân đạm thúc đẩy quá trình sinh trưởng thân, lá của rau cải ngọt, giúp cây nhanh lớn, lá xanh tốt và cho năng suất cao.</li>
+                  </ul>
+                </li>
+              </ul>`
+          },
+          {
+            id: 3,
+            title: "Câu 3 (Vai trò của rừng với môi trường & tầng ozone)",
+            q: "Hiện nay do khí thải của các nhà máy, sinh hoạt của con người làm cho tầng ozon của chúng ta bị thủng. Theo em việc trồng rừng sẽ có vai trò như thế nào để “vá” lại tầng ozon của chúng ta?",
+            answer: `
+              <ul>
+                <li>Rừng hấp thụ khí <strong>carbon dioxide (CO₂)</strong> và nhiều chất khí độc hại, bụi bẩn trong khí quyển thông qua quá trình quang hợp, đồng thời nhả ra khí <strong>oxygen (O₂)</strong>.</li>
+                <li>Việc trồng và bảo vệ rừng giúp <strong>làm sạch không khí, điều hòa khí hậu, giảm hiệu ứng nhà kính</strong> và góp phần hạn chế các tác nhân gây biến đổi khí hậu, suy giảm tầng ozone.</li>
+                <li>Ngoài ra, rừng còn tạo bóng mát, giữ độ ẩm và giúp môi trường sống của con người, sinh vật bền vững hơn.</li>
+              </ul>`
+          },
+          {
+            id: 4,
+            title: "Câu 4 (Cải tạo đất đồi trọc bị xói mòn)",
+            q: "Ở địa phương em có một khu đất đồi trọc, thường xuyên xảy ra hiện tượng xói mòn, rửa trôi đất khi trời mưa. Em hãy đề xuất các biện pháp để cải tạo và bảo vệ khu đất đó.",
+            answer: `
+              <ul>
+                <li><strong>Trồng cây gây rừng, phủ xanh đồi trọc</strong> (ưu tiên cây bản địa, cây có bộ rễ sâu chắc, sinh trưởng tốt).</li>
+                <li><strong>Làm ruộng bậc thang</strong> hoặc trồng cây theo <strong>đường đồng mức</strong> để giảm tốc độ dòng chảy nước mưa.</li>
+                <li><strong>Trồng xen các loại cây che phủ đất</strong> (cỏ, cây họ đậu...) để giữ ẩm, giữ đất và bổ sung chất dinh dưỡng (đạm sinh học) cho đất.</li>
+                <li><strong>Bón thêm phân hữu cơ</strong>, tận dụng lá cây mục để cải tạo độ phì nhiêu và kết cấu đất.</li>
+                <li><strong>Hạn chế khai thác gỗ, chặt phá thảm thực vật</strong> bừa bãi và kết hợp tuyên truyền bảo vệ rừng tại địa phương.</li>
+              </ul>`
+          }
+        ]
+      },
+
+      gdcd: {
+        title: "Giáo dục công dân 7 - Cuối Học kì I",
+        mcq: [],
+        essay: [
+          {
+            id: 1,
+            title: "Câu 1 (Khái niệm)",
+            q: "Thế nào là học tập tự giác, tích cực?",
+            answer: `<p>Học tập tự giác, tích cực là chủ động, cố gắng tự mình thực hiện tốt nhiệm vụ học tập mà không cần ai nhắc nhở, khuyên bảo.</p>`
+          },
+          {
+            id: 2,
+            title: "Câu 2 (Ý nghĩa & Hậu quả)",
+            q: "Vì sao học sinh cần phải tự giác, tích cực trong học tập? Nếu không tự giác, tích cực trong học tập sẽ dẫn đến hậu quả gì?",
+            answer: `
+              <p><strong>* Học sinh cần phải tự giác, tích cực trong học tập vì:</strong></p>
+              <ul>
+                <li>Giúp ta có thêm kiến thức, chủ động, sáng tạo hơn, không ngừng tiến bộ và đạt kết quả cao trong học tập.</li>
+                <li>Rèn luyện được tính tự lập, tự chủ, ý chí kiên cường, bền bỉ.</li>
+                <li>Thành công trong cuộc sống và được mọi người tin yêu, quý mến.</li>
+              </ul>
+              <p><strong>* Nếu không tự giác, tích cực trong học tập sẽ dẫn đến hậu quả:</strong></p>
+              <ul>
+                <li>Kết quả học tập kém.</li>
+                <li>Không có kiến thức, hiểu biết; khi trưởng thành sẽ khó có nghề nghiệp ổn định.</li>
+                <li>Bản thân sẽ trở thành con người lười biếng, cẩu thả, tuỳ tiện.</li>
+                <li>Mọi người sẽ không tôn trọng, uy tín cá nhân giảm sút.</li>
+              </ul>`
+          },
+          {
+            id: 3,
+            title: "Câu 3 (Giữ chữ tín)",
+            q: "Nêu ý nghĩa của việc giữ chữ tín.",
+            answer: `
+              <ul>
+                <li>Người biết giữ chữ tín sẽ được mọi người tin tưởng, tôn trọng, hợp tác, dễ thành công hơn trong công việc và cuộc sống.</li>
+                <li>Góp phần làm cho các mối quan hệ xã hội trở nên tốt đẹp hơn.</li>
+              </ul>`
+          },
+          {
+            id: 4,
+            title: "Câu 4 (Tác hại không giữ chữ tín)",
+            q: "Theo em, việc không giữ chữ tín có thể gây tác hại gì đối với các quan hệ xã hội, sản xuất, kinh doanh?",
+            answer: `
+              <ul>
+                <li><strong>Đối với quan hệ xã hội:</strong> Gây mất niềm tin; không nhận được sự tin tưởng và tôn trọng của mọi người; khó xây dựng mối quan hệ bền chặt với bạn bè, người thân và đối tác.</li>
+                <li><strong>Đối với cơ sở sản xuất, kinh doanh:</strong> Gây mất niềm tin của người tiêu dùng đối với nhãn hàng, từ đó dễ dẫn tới hành động tẩy chay của người tiêu dùng đối với sản phẩm.</li>
+              </ul>`
+          },
+          {
+            id: 5,
+            title: "Câu 5 (Bảo tồn di sản văn hóa)",
+            q: "Khái niệm di sản văn hóa? Ý nghĩa di sản văn hóa đối với con người và xã hội? Trách nhiệm của học sinh trong việc bảo tồn di sản văn hóa?",
+            answer: `
+              <p><strong>* Khái niệm:</strong> Di sản văn hóa là những sản phẩm vật chất, tinh thần có giá trị lịch sử, văn hóa, khoa học, được lưu truyền từ thế hệ này qua thế hệ khác.</p>
+              <p><strong>* Ý nghĩa:</strong> Bảo tồn di sản văn hóa góp phần xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc và làm phong phú kho tàng di sản văn hóa thế giới.</p>
+              <p><strong>* Trách nhiệm của học sinh:</strong></p>
+              <ul>
+                <li>Tìm hiểu, giới thiệu về các di sản văn hóa.</li>
+                <li>Giữ gìn các di sản văn hóa.</li>
+                <li>Đấu tranh ngăn chặn các hành vi vi phạm pháp luật về bảo tồn di sản văn hóa.</li>
+              </ul>`
+          },
+          {
+            id: 6,
+            title: "Câu 6 (Ứng phó tâm lí căng thẳng - Gợi ý phần điền khuyết)",
+            q: "Theo em, những nguyên nhân nào gây ra tâm lí căng thẳng đối với học sinh? Khi rơi vào trạng thái căng thẳng em cần phải làm gì?",
+            answer: `
+              <p><strong>* Nguyên nhân gây căng thẳng (theo đề cương):</strong></p>
+              <ul>
+                <li><strong>Bên ngoài:</strong> Áp lực học tập, các mối quan hệ bạn bè, kì vọng của gia đình.</li>
+                <li><strong>Bản thân:</strong> Tâm lí tự ti, suy nghĩ tiêu cực, lo lắng thái quá, các vấn đề về sức khỏe,...</li>
+              </ul>
+              <p><strong>* Khi rơi vào trạng thái căng thẳng em cần (gợi ý hoàn thành chỗ trống):</strong></p>
+              <ul>
+                <li>Giữ bình tĩnh, hít thở sâu, nghỉ ngơi và ngủ đủ giấc.</li>
+                <li>Lập kế hoạch học tập, sinh hoạt khoa học, chia nhỏ công việc.</li>
+                <li>Chia sẻ tâm sự với bố mẹ, thầy cô, bạn bè đáng tin cậy.</li>
+                <li>Tham gia thể dục thể thao, nghe nhạc hoặc hoạt động giải trí lành mạnh.</li>
+                <li>Suy nghĩ tích cực, tự tin vào bản thân; tìm sự hỗ trợ y tế/tư vấn tâm lí nếu căng thẳng kéo dài.</li>
+              </ul>`
+          },
+          {
+            id: 7,
+            title: "Câu 7 (Tình huống Thác Bản Giốc)",
+            q: 'Trong chuyến tham quan tại Thác Bản Giốc (xã Đàm Thủy, Cao Bằng), khi ngồi trên thuyền ngắm cảnh, T vứt vỏ lon và túi nilon xuống sông Quây Sơn. Thấy H nhắc nhở cần giữ vệ sinh cho danh thắng quê hương, T thản nhiên đáp: "Sông rộng thế này, một cái túi có thấm vào đâu. Lát nữa nhân viên môi trường vớt, đó là việc của họ!". Không đồng tình, H mượn vợt lưới của người lái thuyền vớt rác lại và gom thêm rác quanh bến bỏ vào thùng. Thấy vậy, một số bạn trong lớp lại cười khúc khích, cho rằng H đang "làm màu" và "rỗi hơi".',
+            extraHtml: `
+              <p class="q-note">
+                a) Em có nhận xét gì về suy nghĩ, hành vi của bạn T và nhóm bạn cười nhạo H?<br/>
+                b) Nếu nhiều du khách đều có suy nghĩ "một cái túi nilon không thấm vào đâu" như T, điều đó sẽ gây ra hậu quả gì đối với cảnh quan và môi trường tại Thác Bản Giốc?<br/>
+                c) Nếu có mặt trên thuyền cùng H, em sẽ làm gì để ủng hộ bạn và giúp T cùng nhóm bạn kia thay đổi nhận thức?<br/>
+                d) Em hãy viết một đoạn văn ngắn (5–7 dòng) về trách nhiệm của học sinh trong việc bảo vệ các di sản, danh thắng tại địa phương.
+              </p>`,
+            answer: `
+              <ul>
+                <li><strong>Câu a:</strong> Suy nghĩ và hành vi của T là <em>sai trái, thiếu ý thức, ỷ lại và vô trách nhiệm</em> với môi trường, danh thắng. Nhóm bạn cười nhạo H là <em>thiếu văn minh, chưa nhận thức đúng</em> việc làm tích cực đáng khen của H.</li>
+                <li><strong>Câu b:</strong> Rác thải sẽ tích tụ gây <em>ô nhiễm nguồn nước sông Quây Sơn</em>, ảnh hưởng đến sinh vật thủy sinh, làm mất mỹ quan thiên nhiên, giảm giá trị du lịch và uy tín của danh thắng Thác Bản Giốc.</li>
+                <li><strong>Câu c:</strong> Em sẽ cùng H vớt rác và bỏ đúng nơi quy định; nhẹ nhàng giải thích cho T và nhóm bạn hiểu tác hại của rác thải nhựa và rằng giữ gìn di sản là trách nhiệm chung của mỗi người chứ không chỉ của nhân viên môi trường.</li>
+                <li><strong>Câu d (Đoạn văn mẫu 5–7 dòng):</strong><br/>
+                  Mỗi di sản văn hóa, danh lam thắng cảnh tại địa phương đều là niềm tự hào và tài sản quý báu cần được gìn giữ. Là học sinh, em cần chủ động tìm hiểu về giá trị lịch sử, văn hóa của các di tích, danh thắng quê hương để thêm yêu và tự hào về nơi mình sinh sống. Khi tham quan, em luôn chấp hành nội quy, giữ vệ sinh chung, không xả rác hay vẽ bậy làm hư hại cảnh quan. Bên cạnh đó, em sẽ tuyên truyền, nhắc nhở bạn bè và người thân cùng nâng cao ý thức bảo vệ di sản. Những hành động nhỏ nhưng đúng đắn mỗi ngày sẽ góp phần giữ gìn vẻ đẹp quê hương bền vững cho thế hệ mai sau.</li>
+              </ul>`
+          },
+          {
+            id: 8,
+            title: "Câu 8 (Xử lý tình huống - Trang 15 SBT GDCD 7)",
+            q: "Em sẽ xử lý thế nào nếu ở trong các tình huống dưới đây?",
+            extraHtml: `
+              <p class="q-note">
+                a) Em đã hẹn đến nhà bạn chơi nhưng bà em đang bị mệt.<br/>
+                b) Em mượn bạn cuốn sách và hứa ba hôm sau sẽ trả. Tuy nhiên, đến ngày hẹn mà em vẫn chưa đọc xong cuốn sách đó.
+              </p>`,
+            answer: `
+              <ul>
+                <li><strong>a)</strong> Em sẽ gọi điện/nhắn tin <strong>chân thành xin lỗi bạn</strong>, nói rõ lý do bà đang bị mệt nên em cần ở nhà chăm sóc bà và <strong>hẹn bạn sang dịp khác</strong> phù hợp. Làm như vậy vừa hiếu thảo với bà, vừa thể hiện tôn trọng và giữ chữ tín với bạn.</li>
+                <li><strong>b)</strong> Em sẽ <strong>chủ động mang sách trả đúng hẹn</strong> hoặc liên hệ trước với bạn để <strong>xin lỗi và xin phép mượn thêm</strong> vài ngày nữa nếu bạn đồng ý. Tuyệt đối không im lặng thất hứa làm mất niềm tin của bạn.</li>
+              </ul>`
+          }
+        ]
+      }
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "ontap_lop7_hk1_state_v1";
+
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        subject: "tin",
+        part: "all",
+        showAllAnswers: false,
+        checked: false,
+        theme: "light",
+        answers: {
+          tin: {},
+          cn: {},
+          gdcd: {}
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          answers: {
+            tin: {},
+            cn: {},
+            gdcd: {},
+            ...(parsed.answers || {})
+          }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Giao diện sáng" : "Giao diện tối";
+    }
+
+    function isSameSet(a, b) {
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.length === sb.length && sa.every((v, i) => v === sb[i]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStats() {
+      const subj = DATA[state.subject];
+      const total = subj.mcq.length;
+      const statsBar = document.getElementById("statsBar");
+      if (total === 0) {
+        statsBar.classList.add("hidden");
+        return;
+      }
+      statsBar.classList.remove("hidden");
+
+      const userAns = state.answers[state.subject] || {};
+      let answered = 0;
+      let correct = 0;
+      subj.mcq.forEach(item => {
+        const picked = userAns[item.id];
+        if (Array.isArray(picked) && picked.length > 0) {
+          answered++;
+          if (isSameSet(picked, item.ans)) correct++;
+        }
+      });
+
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalMcqCount").textContent = total;
+      document.getElementById("correctCount").textContent = state.checked || state.showAllAnswers ? correct : "—";
+      const score = ((correct / total) * 10).toFixed(1);
+      document.getElementById("scoreText").textContent = state.checked || state.showAllAnswers ? score : "—";
+      document.getElementById("progressFill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function render() {
+      const subjKey = state.subject;
+      const subj = DATA[subjKey];
+      const userAns = state.answers[subjKey] || {};
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      // Update active tabs
+      document.querySelectorAll(".subject-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.subject === subjKey);
+      });
+
+      // Update part filters
+      const partFilters = document.getElementById("partFilters");
+      const hasMcq = subj.mcq.length > 0;
+      const mcqBtn = partFilters.querySelector('[data-part="mcq"]');
+      mcqBtn.classList.toggle("hidden", !hasMcq);
+      if (!hasMcq && state.part === "mcq") {
+        state.part = "all";
+      }
+      partFilters.querySelectorAll(".pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.part === state.part);
+      });
+
+      document.getElementById("toggleAnswersBtn").textContent =
+        state.showAllAnswers ? "Ẩn đáp án" : "Hiện tất cả đáp án";
+
+      const showMcq = hasMcq && (state.part === "all" || state.part === "mcq");
+      const showEssay = state.part === "all" || state.part === "essay";
+
+      let html = "";
+      let renderedCount = 0;
+
+      if (showMcq) {
+        const filteredMcq = subj.mcq.filter(item => {
+          if (!query) return true;
+          const haystack = [item.q, item.exp, ...item.opts].join(" ").toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filteredMcq.length > 0) {
+          html += `<h2 class="section-heading">Phần I: Trắc nghiệm (${filteredMcq.length}/${subj.mcq.length} câu)</h2>`;
+          filteredMcq.forEach(item => {
+            renderedCount++;
+            const picked = userAns[item.id] || [];
+            const reveal = state.showAllAnswers || state.checked;
+            const optsHtml = item.opts.map((opt, idx) => {
+              const isPicked = picked.includes(idx);
+              const isCorrect = item.ans.includes(idx);
+              let cls = "option";
+              if (reveal) {
+                if (isCorrect) cls += " correct";
+                else if (isPicked && !isCorrect) cls += " wrong";
+              } else if (isPicked) {
+                cls += " selected";
+              }
+              return `
+                <button type="button" class="${cls}" data-qid="${item.id}" data-oid="${idx}" data-multi="${item.multi ? "1" : "0"}">
+                  <span class="opt-key">${LETTERS[idx]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>`;
+            }).join("");
+
+            const expHtml = reveal ? `
+              <div class="answer-box">
+                <strong class="label">Đáp án đúng: ${item.ans.map(i => LETTERS[i]).join(", ")}</strong>
+                <span>${escapeHtml(item.exp)}</span>
+              </div>` : "";
+
+            html += `
+              <article class="card">
+                <div class="q-header">
+                  <div class="q-text"><span class="q-num">Câu ${item.id}</span>${escapeHtml(item.q)}</div>
+                  ${item.multi ? '<span class="q-badge">Nhiều đáp án</span>' : ""}
+                </div>
+                <div class="options">${optsHtml}</div>
+                ${expHtml}
+              </article>`;
+          });
+        }
+      }
+
+      if (showEssay) {
+        const filteredEssay = subj.essay.filter(item => {
+          if (!query) return true;
+          const haystack = [item.title, item.q, item.extraHtml || "", item.answer].join(" ").toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filteredEssay.length > 0) {
+          html += `<h2 class="section-heading">Phần II: Tự luận & Tình huống (${filteredEssay.length}/${subj.essay.length} câu)</h2>`;
+          filteredEssay.forEach(item => {
+            renderedCount++;
+            const showAns = state.showAllAnswers;
+            html += `
+              <article class="card">
+                <div class="q-header">
+                  <div class="q-text"><span class="q-num">${escapeHtml(item.title)}</span>${escapeHtml(item.q)}</div>
+                </div>
+                ${item.extraHtml || ""}
+                <div style="margin-top: 10px;">
+                  <button type="button" class="btn toggle-essay-btn" data-target="essay-${subjKey}-${item.id}">
+                    ${showAns ? "Ẩn gợi ý trả lời" : "Xem gợi ý trả lời"}
+                  </button>
+                </div>
+                <div class="answer-box ${showAns ? "" : "hidden"}" id="essay-${subjKey}-${item.id}">
+                  <strong class="label">Gợi ý trả lời chuẩn:</strong>
+                  ${item.answer}
+                </div>
+              </article>`;
+          });
+        }
+      }
+
+      if (renderedCount === 0) {
+        html = `<div class="empty-state">Không tìm thấy câu hỏi phù hợp với từ khóa "<strong>${escapeHtml(query)}</strong>".</div>`;
+      }
+
+      document.getElementById("contentArea").innerHTML = html;
+      updateStats();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".subject-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.subject = btn.dataset.subject;
+        state.checked = false;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("partFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      state.part = btn.dataset.part;
+      saveState();
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      render();
+    });
+
+    document.getElementById("contentArea").addEventListener("click", e => {
+      const optBtn = e.target.closest(".option");
+      if (optBtn) {
+        const qid = Number(optBtn.dataset.qid);
+        const oid = Number(optBtn.dataset.oid);
+        const multi = optBtn.dataset.multi === "1";
+        const subjAns = state.answers[state.subject] || (state.answers[state.subject] = {});
+        if (multi) {
+          const cur = Array.isArray(subjAns[qid]) ? [...subjAns[qid]] : [];
+          const pos = cur.indexOf(oid);
+          if (pos >= 0) cur.splice(pos, 1);
+          else cur.push(oid);
+          subjAns[qid] = cur;
+        } else {
+          subjAns[qid] = [oid];
+        }
+        saveState();
+        render();
+        return;
+      }
+
+      const essayBtn = e.target.closest(".toggle-essay-btn");
+      if (essayBtn) {
+        const box = document.getElementById(essayBtn.dataset.target);
+        if (!box) return;
+        const hidden = box.classList.toggle("hidden");
+        essayBtn.textContent = hidden ? "Xem gợi ý trả lời" : "Ẩn gợi ý trả lời";
+      }
+    });
+
+    document.getElementById("checkAllBtn").addEventListener("click", () => {
+      state.checked = true;
+      saveState();
+      render();
+      const subj = DATA[state.subject];
+      const userAns = state.answers[state.subject] || {};
+      let correct = 0;
+      subj.mcq.forEach(item => {
+        if (Array.isArray(userAns[item.id]) && isSameSet(userAns[item.id], item.ans)) {
+          correct++;
+        }
+      });
+      const score = ((correct / subj.mcq.length) * 10).toFixed(1);
+      showToast(`Bạn làm đúng ${correct}/${subj.mcq.length} câu (${score}/10 điểm)!`);
+    });
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", () => {
+      state.showAllAnswers = !state.showAllAnswers;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.answers[state.subject] = {};
+      state.checked = false;
+      state.showAllAnswers = false;
+      saveState();
+      render();
+      showToast("Đã đặt lại bài làm của môn hiện tại.");
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    // Init
+    applyTheme();
+    render();
+  </script>
+</body>
+</html>
